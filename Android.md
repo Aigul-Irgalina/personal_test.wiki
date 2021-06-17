@@ -65,7 +65,7 @@ verification procedure SDK receives "transaction_id" parameter
    android:windowSoftInputMode="adjustResize" />   
    ```
 
-# API Description
+# SDK UI API Description
 ### Card binding
 
 insert png from here https://confluence.cardpay.com/display/~a.irgalina/API+Description
@@ -114,6 +114,9 @@ insert png
 |1|Host (merchant) mobile application sends request for getting mobile token to merchant backend (requestMobileToken)|
 |2|Merchant backend sends POST request (JSON) with valid access token for getting mobile token to API v3 endpoint https://cardpay.com/api/mobile/token.<br>Request header: valid access_token for merchant. <br>Request parameters: <br>request.id - request ID, should be unique for 30 minutes time period, <br>request.time - request attempt date and time up to milliseconds in ISO 8601 format (milliseconds is optional part) (example of format - yyyy-MM-dd'T'HH:mm:ss.SSS'Z')|
 
+# SDK Core API Description 
+
+???
 
 # HostApp - SDK Core - Backend Interaction
 
