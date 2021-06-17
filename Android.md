@@ -1,4 +1,5 @@
 # Intro
+
 Unlimint mobile SDK for Android (UnlimintSdk) helps you to embed card data forms in the merchant's mobile app and securely collect and transmit the user's card data for:
 - Card tokenization (without a payment) on the Unlimint side
 - Making a mobile payment
@@ -65,10 +66,58 @@ verification procedure SDK receives "transaction_id" parameter
    android:windowSoftInputMode="adjustResize" />   
    ```
 
-   
-
-
-
 # API Description
-# Client-Backend Interaction
+### Card binding
+
+insert png
+
+### Mobile payment
+
+insert png
+
+### Root detection
+
+insert png
+
+**Close SDK**: SDK can be closed via **close()** method (for example, if INSECURE_EVENT is coming with **true**)
+
+Please find methods description in [Documents] link: android-sdk-demo/Code Documentation/UnlimintSDK-UI/sdk-ui/com.unlimint.sdk.ui.api/-unlimint-sdk/index.md
+
+
+# HostApp - SDK UI - Backend Interaction
+
+If you are implementing SDK UI (SDK UI contains SDK Core) then you need to do following inegrations.
+
+### Card binding
+
+insert png
+
+|Step|Requirement text|
+|---|---|
+|1|Host (merchant) mobile application sends request for getting mobile token to merchant backend (requestMobileToken)|
+|2|Merchant backend sends POST request (JSON) with valid access token for getting mobile token to API v3 endpoint https://cardpay.com/api/mobile/token.<br>Request header: valid access_token for merchant. <br>Request parameters: <br>request.id - request ID, should be unique for 30 minutes time period, <br>request.time - request attempt date and time up to milliseconds in ISO 8601 format (milliseconds is optional part) (example of format - yyyy-MM-dd'T'HH:mm:ss.SSS'Z')|
+
+### Checkout
+
+insert png
+
+|Step|Requirement text|
+|---|---|
+|1|Host (merchant) mobile application sends request for getting mobile token to merchant backend (requestMobileToken)|
+|2|Merchant backend sends POST request (JSON) with valid access token for getting mobile token to API v3 endpoint https://cardpay.com/api/mobile/token.<br>Request header: valid access_token for merchant. <br>Request parameters: <br>request.id - request ID, should be unique for 30 minutes time period, <br>request.time - request attempt date and time up to milliseconds in ISO 8601 format (milliseconds is optional part) (example of format - yyyy-MM-dd'T'HH:mm:ss.SSS'Z')|
+
+### Card payment
+
+insert png
+
+|Step|Requirement text|
+|---|---|
+|1|Host (merchant) mobile application sends request for getting mobile token to merchant backend (requestMobileToken)|
+|2|Merchant backend sends POST request (JSON) with valid access token for getting mobile token to API v3 endpoint https://cardpay.com/api/mobile/token.<br>Request header: valid access_token for merchant. <br>Request parameters: <br>request.id - request ID, should be unique for 30 minutes time period, <br>request.time - request attempt date and time up to milliseconds in ISO 8601 format (milliseconds is optional part) (example of format - yyyy-MM-dd'T'HH:mm:ss.SSS'Z')|
+
+
+# HostApp - SDK Core - Backend Interaction
+
+If you are implementing only SDK Core then you need to do following inegrations.
+
 # UI Customization
