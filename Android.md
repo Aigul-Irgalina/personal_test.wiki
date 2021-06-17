@@ -68,19 +68,19 @@ verification procedure SDK receives "transaction_id" parameter
 # API Description
 ### Card binding
 
-insert png
+insert png from here https://confluence.cardpay.com/display/~a.irgalina/API+Description
 
 ### Payment
 
-insert png
+insert png from here https://confluence.cardpay.com/display/~a.irgalina/API+Description
 
 ### Root detection
 
-insert png
+insert png from here https://confluence.cardpay.com/display/~a.irgalina/API+Description
 
 **Close SDK**: SDK can be closed via **close()** method (for example, if INSECURE_EVENT is coming with **true**)
 
-Please find methods description in [Documents] link: android-sdk-demo/Code Documentation/UnlimintSDK-UI/sdk-ui/com.unlimint.sdk.ui.api/-unlimint-sdk/index.md
+Please find methods description in **[Documents] link: android-sdk-demo/Code Documentation/UnlimintSDK-UI/sdk-ui/com.unlimint.sdk.ui.api/-unlimint-sdk/index.md**
 
 
 # HostApp - SDK UI - Backend Interaction
