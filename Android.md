@@ -2,14 +2,13 @@
 
 Unlimint mobile SDK for Android (UnlimintSdk) helps you to embed card data forms in the merchant's mobile app and securely collect and transmit the user's card data for:
 - Card tokenization (without a payment) on the Unlimint side
-- Making a mobile payment
+- Making a payment
 - Making a payment with card token
 
 Android minSdkVersion 19.
 
 **Wise notice**:
-Unlimint mobile SDK just reminds you that the device is rooted. Please take a look at our ***security approach***. You can accept working on Rooted devices or 
-reject a payment.
+Unlimint mobile SDK just reminds you that the device is rooted. Please take a look at our ***security approach***. You can accept working on Rooted devices or reject a payment.
 
 For integration with MobileSdk you have to do the following steps:
 
@@ -23,9 +22,9 @@ For integration with MobileSdk you have to do the following steps:
    }
    implementation 'com.unlimint.sdk:mobile-sdk:$version'
    ```
-2. Call this method "MobileSdk.bindNewCardForResult(...)" for card binding or "MobileSdk.paymentForResult(...)" for making a mobile payment
+2. Call this method "MobileSdk.bindNewCardForResult(...)" for card binding or "MobileSdk.paymentForResult(...)" for making a payment
 
-3. For receiving the result of card binding or mobile payment you have to implement onActivityResult(...) method
+3. For receiving the result of card binding or payment you have to implement onActivityResult(...) method
 
 4. After sending a card data (using the "MobileSdk.bindNewCardForResult(...)" or "MobileSdk.paymentForResult(...)" methods) and before 3DS 
 verification procedure SDK receives "transaction_id" parameter
@@ -56,7 +55,7 @@ verification procedure SDK receives "transaction_id" parameter
    android:windowSoftInputMode="adjustResize" />
    ```
 
-   For mobile payment
+   For payment
    ```Xml
    <activity
    android:name=".sdk.scenario.payment.view.PaymentActivity"
@@ -71,7 +70,7 @@ verification procedure SDK receives "transaction_id" parameter
 
 insert png
 
-### Mobile payment
+### Payment
 
 insert png
 
@@ -106,7 +105,7 @@ insert png
 |1|Host (merchant) mobile application sends request for getting mobile token to merchant backend (requestMobileToken)|
 |2|Merchant backend sends POST request (JSON) with valid access token for getting mobile token to API v3 endpoint https://cardpay.com/api/mobile/token.<br>Request header: valid access_token for merchant. <br>Request parameters: <br>request.id - request ID, should be unique for 30 minutes time period, <br>request.time - request attempt date and time up to milliseconds in ISO 8601 format (milliseconds is optional part) (example of format - yyyy-MM-dd'T'HH:mm:ss.SSS'Z')|
 
-### Card payment
+### Payment
 
 insert png
 
