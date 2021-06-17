@@ -1,1 +1,7 @@
-Welcome to the personal_test wiki!
+Настроить sidebar 
+Добавить картинки в проект для API Description
+
+Android
+Добавить ссылку в Intro
+
+iOS
