@@ -1,6 +1,17 @@
 Настроить sidebar<br>
 Добавить картинки со схемами в проект
 
+Как должен выглядеть sidebar:<br>
+- Android/iOS
+  - Intro
+  - SDK UI
+    - API Description
+    - Systems Interaction
+  - SDK Core
+    - API Description
+    - Systems Interaction
+  - UI Customization
+
 ### Android
 Манифесты не изменились в Intro?<br>
 Поправить описание того, что умеет SDK<br>
