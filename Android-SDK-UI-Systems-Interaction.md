@@ -1,6 +1,6 @@
 # SDK UI Systems Interaction
 
-If you are implementing SDK UI (SDK UI contains SDK Core) then you need to do following inegrations.
+If you are implementing SDK UI (SDK UI contains SDK Core) then you need to do following integrations.
 
 ### Card binding
 
