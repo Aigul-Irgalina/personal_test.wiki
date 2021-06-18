@@ -68,16 +68,13 @@ verification procedure SDK receives "transaction_id" parameter
 # SDK UI Description
 ## SDK UI API Description
 ### Card binding
-
-insert png from here https://confluence.cardpay.com/display/~a.irgalina/API+Description
+<img src="https://github.com/Aigul-Irgalina/personal_test/blob/main/guide_png/Android_API_Description_Card_binding.png" alt="Card binding component diagram" width="50%" height="50%">
 
 ### Payment
-
-insert png from here https://confluence.cardpay.com/display/~a.irgalina/API+Description
+<img src="https://github.com/Aigul-Irgalina/personal_test/blob/main/guide_png/Android_API_Description_Payment.png" alt="Payment component diagram" width="50%" height="50%">
 
 ### Root detection
-
-insert png from here https://confluence.cardpay.com/display/~a.irgalina/API+Description
+<img src="https://github.com/Aigul-Irgalina/personal_test/blob/main/guide_png/Android_API_Description_Root_detection.png" alt="Root detection component diagram" width="50%" height="50%">
 
 **Close SDK**: SDK can be closed via **close()** method (for example, if INSECURE_EVENT is coming with **true**)
 
@@ -98,7 +95,7 @@ insert png
 |2|MerchantServer sends POST request (JSON) with valid access token to UnlimintServer (API v3 endpoint https://cardpay.com/api/mobile/token) to get mobile token .<br>Request header: valid access_token for merchant. <br>Request parameters: <br>request.id - request ID, should be unique for 30 minutes time period, <br>request.time - request attempt date and time up to milliseconds in ISO 8601 format (milliseconds are optional part) (format example - yyyy-MM-dd'T'HH:mm:ss.SSS'Z').<br>Example: `{"request": {"id": "{{$guid}}","time": "{'yyyy-MM-dd'T'HH:mm:ss.SSS'Z'}"}}`|
 |3|UnlimintServer returns response to MerchantServer with requested mobile token:<br>- mobile_token (string, unique identifier, 128 symbols),<br>- expires (date and time of mobile token expiration in ISO 8601 format, format example - yyyy-MM-dd'T'HH:mm:ss.SSS'Z').<br>Mobile token is only one-time use for payment operations.|
 |4|MerchantServer sends mobile token to the HostApp.|
-|5|HostApp calls bindCardForResult(mobileToken) method of the mobile SDK.|
+|5|HostApp calls bindNewCardForResult(mobileToken) method of the mobile SDK.|
 |6|Customer fills in card data in card data form (SDK manages the screen).|
 |7|Mobile SDK sends request with customer data, card data, mobile token (JSON) to UnlimintServer to bind a card. API v3 endpoint https://cardpay.com/api/mobile/*** (here is presented masked endpoint).|
 |8|UnlimintServer sends a card binding response with transaction id and redirect URL (for 3DS verification) to the mobile SDK.|
