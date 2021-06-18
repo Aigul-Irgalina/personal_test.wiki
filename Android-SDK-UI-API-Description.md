@@ -1,5 +1,4 @@
-# SDK UI Description
-## SDK UI API Description
+# SDK UI API Description
 ### Card binding
 <img src="https://github.com/Aigul-Irgalina/personal_test/blob/main/guide_png/Android_API_Description_Card_binding.png" alt="Card binding component diagram" width="50%" height="50%">
 
