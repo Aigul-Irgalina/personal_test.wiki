@@ -4,7 +4,7 @@ If you are implementing SDK UI (SDK UI contains SDK Core) then you need to do fo
 
 ### Card binding
 
-insert png
+<img src="https://github.com/Aigul-Irgalina/personal_test/blob/main/guide_png/Android_UI_Interaction_Card_binding.png" alt="Card binding sequence diagram" width="80%" height="80%">
 
 |Step|Requirement text|
 |---|---|
@@ -14,7 +14,7 @@ insert png
 |4|MerchantServer sends mobile token to the HostApp.|
 |5|HostApp calls bindNewCardForResult(mobileToken) method of the mobile SDK.|
 |6|Customer fills in card data in card data form (SDK manages the screen).|
-|7|Mobile SDK sends request with customer data, card data, mobile token (JSON) to UnlimintServer to bind a card. API v3 endpoint https://cardpay.com/api/mobile/*** (here is presented masked endpoint).|
+|7|Mobile SDK sends request with customer data, card data, mobile token to UnlimintServer to bind a card.|
 |8|UnlimintServer sends a card binding response with transaction id and redirect URL (for 3DS verification) to the mobile SDK.|
 |9|Mobile SDK returns transaction id to the HostApp.|
 |10|HostApp sends transaction id to the MerchantServer.|
@@ -25,7 +25,7 @@ insert png
 
 ### Checkout and payment
 
-insert png
+<img src="https://github.com/Aigul-Irgalina/personal_test/blob/main/guide_png/Android_UI_Interaction_Payment.png" alt="Checkout and payment sequence diagram" width="80%" height="80%">
 
 |Step|Requirement text|
 |---|---|
@@ -36,13 +36,17 @@ insert png
 |5|HostApp sends request to MerchantServer to create a payment.|
 |6|MerchantServer creates a payment record and unique order id.|
 |7|MerchantServer responds to HostApp with generated order id.|
-|8|HostApp calls paymentForResult(mobileToken) method of the mobile SDK.|
-|9|Customer fills in card data in card data form (SDK manages the screen).|
-|10|Mobile SDK sends request with customer data, card data, mobile token (JSON) to UnlimintServer to make a payment. API v3 endpoint https://cardpay.com/api/mobile/*** (here is presented masked endpoint).|
-|11|UnlimintServer sends a payment response with transaction id and redirect URL (for 3DS verification) to the mobile SDK.|
-|12|Mobile SDK returns transaction id to the HostApp.|
-|13|HostApp sends transaction id to the MerchantServer.|
-|14|Mobile SDK presents webview with 3dsUrl to the customer for 3-D Secure verification.|
-|15|3-D Secure verification procedure passes and customer is redirected to success or decline url (bindingResult).|
-|16|UnlimintServer sends callback to the MerchantServer (with transaction id and order id).|
-|17|MerchantServer compares received order id's from the HostApp and callback and saves a received card token for a future use (if generateToken was true).|
+|8|HostApp calls paymentForResult(mobileToken) method of the mobile SDK and transmits a list of required payment methods. If paymentWithToken is in this list, then cardTokens and PANs should be transmitted too.|
+|9|Mobile SDK requests UnlimintServer for available payment methods. This request is called checkout.|
+|10|UnlimintServer responds with a list of available payment methods.|
+|11|Mobile SDK shows the intersection of required and available methods to the customer.<br>Possible scenarios:<br>- if there are several methods in this intersection, all those methods will be shown to the customer,<br>- if there is only one method in this intersection, card data form will be shown to the customer,<br>- if there is only paymentWithToken in this intersection and there are several cardTokens, list of available cardTokens will be shown to the customer,<br>- if there is only paymentWithToken in this intersection and only one cardToken, pre-filled card data form will be shown to the customer.|
+|12|Customer chooses method (if possible).|
+|13|Customer fills in card data in card data form if needed (SDK manages the screen).|
+|14|Mobile SDK sends request with customer data, card data, mobile token to UnlimintServer to make a payment.|
+|15|If 3DS is requiered UnlimintServer sends a payment response with transaction id and redirect URL (for 3DS verification) to the mobile SDK.|
+|16|Mobile SDK returns transaction id to the HostApp.|
+|17|HostApp sends transaction id to the MerchantServer.|
+|18|Mobile SDK presents webview with 3dsUrl to the customer for 3-D Secure verification.|
+|19|3-D Secure verification procedure passes and customer is redirected to success or decline url (bindingResult).|
+|20|UnlimintServer sends callback to the MerchantServer (with transaction id and order id).|
+|21|MerchantServer compares received order id's from the HostApp and callback and saves a received card token for a future use (if paymentMethod was bankCard and generateToken was true).|
