@@ -1,12 +1,18 @@
 # SDK UI API Description
 ### Card binding
-<img src="https://github.com/Aigul-Irgalina/personal_test/blob/main/guide_png/Android_API_Description_Card_binding.png" alt="Card binding component diagram" width="50%" height="50%">
+<p align="center">
+  <img src="https://github.com/Aigul-Irgalina/personal_test/blob/main/guide_png/Android_API_Description_Card_binding.png" alt="Card binding component diagram" width="50%" height="50%">
+</p>
 
 ### Checkout and payment
-<img src="https://github.com/Aigul-Irgalina/personal_test/blob/main/guide_png/Android_API_Description_Payment.png" alt="Payment component diagram" width="50%" height="50%">
+<p align="center">
+  <img src="https://github.com/Aigul-Irgalina/personal_test/blob/main/guide_png/Android_API_Description_Payment.png" alt="Payment component diagram" width="50%" height="50%">
+</p>
 
 ### Root detection
-<img src="https://github.com/Aigul-Irgalina/personal_test/blob/main/guide_png/Android_API_Description_Root_detection.png" alt="Root detection component diagram" width="50%" height="50%">
+<p align="center">
+  <img src="https://github.com/Aigul-Irgalina/personal_test/blob/main/guide_png/Android_API_Description_Root_detection.png" alt="Root detection component diagram" width="50%" height="50%">
+</p>
 
 **Close SDK**: SDK can be closed via **close()** method (for example, if INSECURE_EVENT is coming with **true**)
 
