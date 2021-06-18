@@ -1,0 +1,1 @@
+If you are implementing only SDK Core then you need to do following inegrations.
