@@ -18,3 +18,4 @@
 Придумать описание, что такое Checkout
 
 ### iOS
+В Intro в разделе про кастомизацию добавить ссылку:  [UI Customization](link to github).
